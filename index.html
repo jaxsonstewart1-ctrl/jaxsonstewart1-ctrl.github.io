@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CloudJumper — Parkour & Grapple Time-Trial</title>
+<title>Cloud Runners — Parkour & Grapple Time-Trial</title>
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,11 +98,11 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .screen{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center}
 .screen.show{display:flex}
 .panel{background:var(--bg);border:1px solid rgba(56,242,255,.28);backdrop-filter:blur(8px);padding:30px 38px;border-radius:4px;box-shadow:0 0 60px rgba(0,0,0,.5)}
-.logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:78px;letter-spacing:8px;line-height:1;text-shadow:0 0 40px rgba(56,242,255,.55)}
+.logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(48px,5.7vw,78px);letter-spacing:clamp(3px,.65vw,8px);line-height:1;text-shadow:0 0 40px rgba(56,242,255,.55);white-space:nowrap}
 .logo span{color:var(--cy)}
 .tagline{letter-spacing:9px;color:var(--dim);font-size:16px;margin:8px 0 26px}
 #menu{justify-content:flex-start;background:linear-gradient(90deg,rgba(3,7,16,.93) 0%,rgba(3,7,16,.78) 40%,rgba(3,7,16,0) 78%)}
-.menu-left{padding:0 0 0 6vw;max-width:760px;overflow:auto;max-height:100vh;padding-top:3vh;padding-bottom:3vh}
+.menu-left{width:min(760px,100%);min-width:0;padding:3vh 16px 3vh 6vw;max-width:760px;overflow-x:hidden;overflow-y:auto;max-height:100vh}
 #levelList{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
 .lvl{display:flex;align-items:center;gap:16px;padding:12px 18px;border:1px solid rgba(255,255,255,.14);background:rgba(10,20,40,.55);cursor:pointer;transition:all .15s;pointer-events:auto}
 .lvl:hover{border-color:var(--cy);transform:translateX(4px)}
@@ -182,7 +182,7 @@ window.addEventListener('error', function (e) { var l = document.getElementById(
 <!-- ============ MAIN MENU ============ -->
 <div id="menu" class="screen">
   <div class="menu-left">
-    <div class="logo">CLOUD<span>JUMPER</span></div>
+    <div class="logo">CLOUD <span>RUNNERS</span></div>
     <div class="tagline">PARKOUR · GRAPPLE · TIME TRIAL</div>
     <div id="levelList"></div>
     <div class="btn-row">
@@ -247,7 +247,7 @@ window.addEventListener('error', function (e) { var l = document.getElementById(
     <div class="btn-row" style="margin:16px 0 0"><button class="btn primary" id="btnSettingsClose">DONE</button></div>
   </div>
 </div>
-<div id="loader">LOADING CLOUDJUMPER…</div>
+<div id="loader">LOADING CLOUD RUNNERS…</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -257,7 +257,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 /* =====================================================================
-   CloudJumper — modular single-file game
+   Cloud Runners — modular single-file game
    Sections:
     1. Utilities / Config / Save        6. Level builder (world, colliders, props)
     2. Audio (procedural SFX + music)   7. Level definitions (LEVELS[])
